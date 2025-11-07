@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7T PhotoGraphy - Professional Photography Services</title>
+
+  <style>
+    /* ---------- Reset & Base ---------- */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color:#333; background:#f9fafb; line-height:1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- NAVBAR ---------- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #fff; z-index: 1200;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0.9rem 1.5rem; display:flex;
+      align-items:center; justify-content:space-between; gap:1rem;
+    }
+    .logo {
+      display:flex; align-items:center; gap:.6rem;
+    }
+    .logo-img { width:46px; height:46px; object-fit:cover; border-radius:50%; }
+    .logo-text { font-weight:700; color:#644257; font-size:1.15rem; white-space:nowrap; }
+
+    .nav-right {
+      display:flex; align-items:center; gap:1rem;
+    }
+
+    .nav-links {
+      display:flex; gap:1.25rem; list-style:none; align-items:center;
+    }
+    .nav-links a { color:#4b5563; font-weight:600; padding:6px 4px; border-radius:6px; }
+    .nav-links a:hover { color:#644257; background: rgba(100,66,87,0.06); }
+
+    /* social icons container */
+    .social-inline { display:flex; gap:.6rem; align-items:center; }
+    .social-inline a {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:36px; height:36px; border-radius:50%;
+      background: transparent; color:#644257; font-size:18px;
+      transition: transform .18s ease, background .18s ease;
+      border: none;
+    }
+    .social-inline a:hover { transform: scale(1.06); background: rgba(100,66,87,0.08); }
+
+    .mobile-menu-btn {
+      display:none; font-size:1.35rem; background:none; border:0; cursor:pointer; color:#644257;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links { display:none; position:absolute; top:66px; left:0; right:0; background:#fff; flex-direction:column; padding:1.25rem; box-shadow:0 8px 30px rgba(0,0,0,0.07); }
+      .nav-links.active { display:flex; }
+      .mobile-menu-btn { display:inline-block; }
+    }
+
+    /* ---------- HERO CAROUSEL ---------- */
+    header { margin-top:70px; scroll-margin-top: 80px; }
+    .carousel {
+      position: relative; width:100%; height:78vh; max-height:920px; overflow:hidden;
+      background:#000;
+    }
+    .slide {
+      position:absolute; inset:0; opacity:0; transition: opacity 1s ease;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .slide.active { opacity:1; z-index:1; }
+    .slide img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      filter: brightness(0.62);
+      transform-origin:center center;
+      transition: transform 8s ease;
+    }
+    .slide.active img { transform: scale(1.04); }
+
+    /* overlay text capsule */
+    .hero-caption {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      z-index: 2; text-align:center; padding: 1rem 1.25rem;
+      color: #fff; max-width:1000px;
+    }
+    .hero-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+      color:#fff; font-weight:800; letter-spacing: -0.5px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin-bottom:.6rem;
+      color: #fff;
+    }
+    .hero-sub {
+      color: #f7eef3; font-weight:600; margin-bottom:1rem;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .hero-cta {
+      display:inline-block; background:#644257; color:#fff; padding:.6rem 1.1rem; border-radius:28px; font-weight:700;
+      box-shadow: 0 6px 18px rgba(100,66,87,0.18);
+    }
+    .hero-cta:hover { background:#7a4e67; }
+
+    /* arrows */
+    .carousel-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:48px; height:48px; border-radius:50%; border:0;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(0,0,0,0.35); color:#fff; cursor:pointer; z-index:3;
+      transition: background .18s, transform .12s;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-arrow:hover { background: rgba(100,66,87,0.85); transform:scale(1.03); }
+    .carousel-arrow.left { left:18px; }
+    .carousel-arrow.right { right:18px; }
+
+    /* dots */
+    .carousel-dots {
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:18px; display:flex; gap:.5rem; z-index:3;
+    }
+    .dot {
+      width:10px; height:10px; border-radius:50%; background: rgba(255,255,255,0.36); cursor:pointer;
+      transition: transform .15s, background .15s;
+    }
+    .dot.active { background:#fff; transform:scale(1.15); }
+
+    @media (max-width: 720px) {
+      .carousel { height:62vh; }
+      .hero-caption { padding: .6rem; }
+    }
+
+    /* ---------- SECTIONS (kept mostly the same) ---------- */
+    section { padding: 3.25rem 1.25rem; max-width:1200px; margin:0 auto; }
+    h2 { text-align:center; color:#644257; margin-bottom:1.25rem; font-size:1.8rem; }
+    .grid { display:grid; gap:1.25rem; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); }
+
+    .card {
+      background:#fff; padding:1.25rem; border-radius:12px; box-shadow:0 6px 18px rgba(13,15,20,0.06);
+    }
+
+    /* service / gallery / pricing specifics */
+    .service-card img, .gallery img { width:100%; height: 220px; object-fit:cover; border-radius:8px; }
+
+    /* ---------- VIDEO CARDS (kept functionality but polished) ---------- */
+    .videos { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+    .video-card {
+      width:100%; max-width:380px; position:relative; border-radius:10px; overflow:hidden; cursor:pointer;
+      background:#fff; box-shadow:0 6px 18px rgba(5,10,20,0.06); transition: transform .18s, box-shadow .18s;
+    }
+    .video-card:hover { transform: translateY(-6px); box-shadow:0 10px 30px rgba(5,10,20,0.10); }
+    .video-card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .video-card h3 { padding: .8rem 1rem 1.2rem; color:#644257; font-weight:700; font-size:1.05rem; }
+
+    /* play icon styling — SVG-like circle with triangle */
+    .play-icon {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      background: rgba(0,0,0,0.45); box-shadow:0 6px 18px rgba(0,0,0,0.35); transition: transform .18s, background .18s;
+    }
+    .play-icon::after {
+      content:''; display:block; width:0; height:0; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+    }
+    .video-card:hover .play-icon { transform: translate(-50%,-50%) scale(1.08); background: rgba(100,66,87,0.95); }
+
+    /* ---------- CONTACT & FOOTER ---------- */
+    .contact form { display:flex; gap:.8rem; flex-direction:column; max-width:640px; margin:0 auto; }
+    .input, textarea { padding:.9rem; border-radius:8px; border:1px solid #e6e6e6; font-size:1rem; }
+    button.primary { background:#644257; color:#fff; padding:.8rem 1.1rem; border-radius:999px; border:0; cursor:pointer; font-weight:700; }
+    footer { background:#644257; color:#fff; padding:1.25rem; text-align:center; margin-top:2rem; }
+    .social-icons { margin-top:.75rem; display:flex; justify-content:center; gap:.6rem; }
+
+    /* small screens */
+    @media(max-width:520px) {
+      .video-card img { height:160px; }
+      .play-icon { width:52px; height:52px; }
+    }
+    /* ---------- FIX: Prevent navbar overlap when scrolling ---------- */
+section[id], header[id] {
+  scroll-margin-top: 90px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-container">
+      <div style="display:flex; align-items:center; gap:.6rem;">
+        <a class="logo" href="#home">
+          <img class="logo-img" src="images/7t_logo.jpg" alt="7T logo">
+          <span class="logo-text">7T PhotoGraphy</span>
+        </a>
+      </div>
+
+      <div class="nav-right" style="align-items:center; gap:1rem;">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+       <!-- Social icons (official logos) -->
+<div class="social-inline" aria-hidden="false" style="display: flex; gap: 10px; align-items: center;">
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/7t_photography_/" target="_blank" title="Instagram" aria-label="Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="22" height="22" style="border-radius: 6px;">
+  </a>
+
+  <!-- Facebook -->
+  <!-- <a href="https://facebook.com" target="_blank" title="Facebook" aria-label="Facebook">
+    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook" width="22" height="22" style="border-radius: 6px;">
+  </a>
+ -->
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@7tphotography691" target="_blank" title="YouTube" aria-label="YouTube">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" width="22" height="22" style="border-radius: 6px;">
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/918187863671" target="_blank" title="WhatsApp" aria-label="WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" width="22" height="22" style="border-radius: 6px;">
+  </a>
+</div>
+
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / CAROUSEL (uses hero1.jpg ... hero5.jpg) -->
+  <header id="home">
+    <div class="carousel" id="carousel">
+      <div class="slide active" data-index="0">
+        <img src="images/hero1.jpg" alt="Hero 1">
+      </div>
+      <div class="slide" data-index="1">
+        <img src="images/hero2.jpg" alt="Hero 2">
+      </div>
+      <div class="slide" data-index="2">
+        <img src="images/hero3.jpg" alt="Hero 3">
+      </div>
+      <div class="slide" data-index="3">
+        <img src="images/hero4.jpg" alt="Hero 4">
+      </div>
+      <div class="slide" data-index="4">
+        <img src="images/hero5.jpg" alt="Hero 5">
+      </div>
+
+      <!-- arrows -->
+      <button class="carousel-arrow left" id="prevSlide" aria-label="Previous slide">‹</button>
+      <button class="carousel-arrow right" id="nextSlide" aria-label="Next slide">›</button>
+
+      <!-- caption -->
+      <div class="hero-caption">
+        <div class="hero-title">Capture Your Moments with 7T PhotoGraphy</div>
+        <div class="hero-sub">Professional Photography & Videography for Weddings, Events, and Portraits</div>
+        <a href="#contact" class="hero-cta">Book a Session</a>
+      </div>
+
+      <!-- dots -->
+      <div class="carousel-dots" id="carouselDots" aria-hidden="false"></div>
+    </div>
+  </header>
+
+  <!-- SERVICES (unchanged structure but class names kept) -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="grid services">
+      <div class="card service-card">
+        <img src="images/wedding_1.jpg" alt="Wedding Photography">
+        <h3 style="margin-top:.8rem; color:#644257;">Wedding Photography</h3>
+        <p>We capture every precious moment of your wedding day beautifully and elegantly.</p>
+      </div>
+      <div class="card service-card">
+        <img src="images/event.jpg" alt="Event Coverage">
+        <h3 style="margin-top:.8rem; color:#644257;">Event Coverage</h3>
+        <p>From corporate events to birthday parties, we cover all kinds of occasions.</p>
+      </div>
+      <div class="card service-card">
+        <img src="images/portrait_1.jpg" alt="Portrait Photography">
+        <h3 style="margin-top:.8rem; color:#644257;">Portrait Photography</h3>
+        <p>Professional portraits for individuals, families, and models in stunning clarity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="grid gallery">
+      <div class="card"><img src="images/gallery_1.avif" alt="Gallery 1"></div>
+      <div class="card"><img src="images/gallery_2.avif" alt="Gallery 2"></div>
+      <div class="card"><img src="images/gallery_3.webp" alt="Gallery 3"></div>
+    </div>
+  </section>
+
+  <!-- VIDEOS (click opens YouTube in new tab) -->
+  <section id="videos">
+    <h2>Our Videos</h2>
+    <div class="videos" aria-label="Video list">
+      <div class="video-card" data-video-id="AmaUZLu99Qs">
+        <img src="https://img.youtube.com/vi/AmaUZLu99Qs/hqdefault.jpg" alt="Wedding Highlights">
+        <div class="play-icon" aria-hidden="true"></div>
+        <h3>Wedding Highlights</h3>
+      </div>
+
+      <div class="video-card" data-video-id="5X8D4Bb365g">
+        <img src="https://img.youtube.com/vi/5X8D4Bb365g/hqdefault.jpg" alt="Event Coverage">
+        <div class="play-icon" aria-hidden="true"></div>
+        <h3>Event Coverage</h3>
+      </div>
+
+      <div class="video-card" data-video-id="CmM1JutPBr4">
+        <img src="https://img.youtube.com/vi/CmM1JutPBr4/hqdefault.jpg" alt="Portrait Session">
+        <div class="play-icon" aria-hidden="true"></div>
+        <h3>Portrait Session</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="grid pricing">
+      <div class="card price-card">
+        <h3 style="color:#644257;">Basic Package</h3>
+        <p style="font-weight:700; margin:.5rem 0;">₹10,000</p>
+        <p>2 Hours Coverage<br>20 Edited Photos</p>
+      </div>
+      <div class="card price-card">
+        <h3 style="color:#644257;">Premium Package</h3>
+        <p style="font-weight:700; margin:.5rem 0;">₹25,000</p>
+        <p>5 Hours Coverage<br>60 Edited Photos<br>Highlight Video</p>
+      </div>
+      <div class="card price-card">
+        <h3 style="color:#644257;">Deluxe Package</h3>
+        <p style="font-weight:700; margin:.5rem 0;">₹50,000</p>
+        <p>Full-Day Coverage<br>120 Edited Photos<br>Full Video Shoot</p>
+      </div>
+    </div>
+  </section>
+
+   <!-- Office Locations -->
+<section id="locations">
+  <h2>Our Office Locations</h2>
+  <div class="grid locations">
+    <div class="card">
+      <h3>Rajam Office</h3>
+      <p>
+        7T Photography Studio<br>
+        2nd Floor, Plot No. 45, Road No. 3<br>
+        Near HDFC branch<br>
+        Srikakulam road, Rajam - 532127<br>
+        Andhra Pradesh, India
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Hyderabad Office</h3>
+      <p>
+        7T Photography Studio<br>
+        2nd Floor, Plot No. 45, Road No. 3<br>
+        Near Madhapur petrol bunk<br>
+        Banjara Hills, Hyderabad - 500034<br>
+        Telangana, India
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="grid testimonials">
+    <div class="card testimonial-card">
+      <p>
+        "The 7T Photography team truly captured our special day beautifully. <br>
+        Every emotion and smile was reflected perfectly in each frame. <br>
+        The photographers were friendly and made us feel so comfortable. <br>
+        We couldn’t have asked for better wedding memories!"
+      </p>
+      <strong>- Priya Sharma</strong>
+    </div>
+
+    <div class="card testimonial-card">
+      <p>
+        "We hired 7T Photography for our engagement and it was amazing. <br>
+        The lighting, composition, and editing were top-notch and elegant. <br>
+        They delivered all the photos on time with outstanding quality. <br>
+        Highly professional and worth every penny!"
+      </p>
+      <strong>- Rahul & Sneha</strong>
+    </div>
+
+    <div class="card testimonial-card">
+      <p>
+        "A wonderful team with great creativity and attention to detail. <br>
+        They perfectly understood our vision and turned it into reality. <br>
+        The final pictures looked straight out of a magazine shoot. <br>
+        I’ll definitely choose 7T Photography again for future events!"
+      </p>
+      <strong>- Ankit Verma</strong>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials (Telugu) -->
+<!-- <section id="testimonials" lang="te">
+  <h2>మా కస్టమర్లు చెప్పిన మాటలు</h2>
+  <div class="grid testimonials">
+    <div class="card testimonial-card">
+      <p>
+        "మా పెళ్లి ఫోటోషూట్ కోసం 7T ఫోటోగ్రఫీని ఎంచుకున్నాం. <br>
+        ప్రతి ఫోటోలో ఆ రోజు యొక్క భావోద్వేగాలు కి జీవం ఉంది. <br>
+        ఫోటోగ్రాఫర్లు చాలా సహాయకులై, రుచి చూసి చిత్రీకరించారు. <br>
+        ఫలితాలు చూస్తే నీళ్లు రాలేరు — నిజంగా ఆశ్చర్యంగా ఉన్నాయి."
+      </p>
+      <strong>- ప్రియా & కార్తిక్</strong>
+    </div>
+
+    <div class="card testimonial-card">
+      <p>
+        "కంపెనీ ఈవెంట్ కోసం వారిని బుక్ చేసుకున్నాం. <br>
+        సంస్థ పూర్తి ప్రతిష్ఠతో, సమయానికి అందించారు. <br>
+        ఫోటోలు, హైలైట్స్ వీడియోలు అత్యుత్తమం వచ్చాయి. <br>
+        సేవ చాలా ప్రొఫెషనల్ మరియు ఫ్లెక్సిబుల్."
+      </p>
+      <strong>- శివ కుమార్</strong>
+    </div>
+
+    <div class="card testimonial-card">
+      <p>
+        "పోర్ట్‌ఫోలియో ఫోటోషూట్ కోసం 7T ను ఎంపిక చేసుకున్నాను. <br>
+        లైటింగ్, యాంగిల్స్ చాలా మంచిగా ప్లానయ్యాయి. <br>
+        ఫైనల్ ఫోటోలు సోషల్ మీడియాలో విపుల స్పందన తెచ్చాయి. <br>
+        సంపూర్ణంగా సంతృప్తి — ధన్యవాదాలు టీమ్!"
+      </p>
+      <strong>- రమ్య శ్రీ</strong>
+    </div>
+
+    <div class="card testimonial-card">
+      <p>
+        "బేబీ ఫోటోషూట్ కోసం వారు చాలా మృదువుగా వ్యవహరించారు. <br>
+        బేబీ నిస్సందేహంగా సుఖంగా ఉంది మరియు హాస్యం తార్కికంగా వచ్చింది. <br>
+        ప్రతి ఫోటోలో కుటుంబానికి ప్రత్యేకమైన క్షణం కనిపిస్తుంది. <br>
+        ఫలితం చూసి అందరూ మురిసిపోయాం!"
+      </p>
+      <strong>- హరిత & రజిత్</strong>
+    </div>
+  </div>
+</section> -->
+
+ 
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="event.preventDefault(); alert('Thanks! We\\'ll get back to you.');">
+      <input class="input" type="text" placeholder="Your Name" required>
+      <input class="input" type="email" placeholder="Your Email" required>
+      <textarea class="input" rows="5" placeholder="Your Message" required></textarea>
+      <div style="text-align:center; margin-top:.4rem;">
+        <button class="primary" type="submit">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2025 7T PhotoGraphy | All Rights Reserved</div>
+  </footer>
+
+  <!-- ---------- Scripts ---------- -->
+  <script>
+    // MOBILE MENU TOGGLE
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+    // VIDEO CARDS: redirect to YouTube (open in new tab) — unchanged behavior
+    document.querySelectorAll('.video-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-video-id');
+        if (!id) return;
+        window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, '_blank', 'noopener');
+      });
+    });
+
+    /* ---------- Carousel logic ---------- */
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsContainer = document.getElementById('carouselDots');
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      let index = 0;
+      let interval = null;
+      const AUTOPLAY_DELAY = 5000;
+
+      // create dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function setActive(i) {
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
+        slides[i].classList.add('active');
+        dots[i].classList.add('active');
+      }
+
+      function next() { index = (index + 1) % slides.length; setActive(index); }
+      function prev() { index = (index - 1 + slides.length) % slides.length; setActive(index); }
+      function goTo(i) { index = i; setActive(index); resetAutoplay(); }
+
+      nextBtn.addEventListener('click', () => { next(); resetAutoplay(); });
+      prevBtn.addEventListener('click', () => { prev(); resetAutoplay(); });
+
+      // keyboard nav
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { next(); resetAutoplay(); }
+        if (e.key === 'ArrowLeft') { prev(); resetAutoplay(); }
+      });
+
+      // autoplay
+      function startAutoplay() {
+        interval = setInterval(next, AUTOPLAY_DELAY);
+      }
+      function stopAutoplay() {
+        if (interval) { clearInterval(interval); interval = null; }
+      }
+      function resetAutoplay() { stopAutoplay(); startAutoplay(); }
+
+      // pause on hover
+      const carouselEl = document.getElementById('carousel');
+      carouselEl.addEventListener('mouseenter', stopAutoplay);
+      carouselEl.addEventListener('mouseleave', startAutoplay);
+
+      // init
+      setActive(0);
+      startAutoplay();
+    })();
+  </script>
+</body>
+</html>
