@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaha Family Restaurant | Indian • Chinese • Tandoori • Biryani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --deep: #0A0A0A;
+    --dark: #111111;
+    --card: #1A1A1A;
+    --text: #E8E0D0;
+    --muted: #888;
+    --accent: #FF6B35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,166,35,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+
+  .nav-logo span { color: var(--text); font-style: italic; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--deep);
+    padding: 10px 22px; border-radius: 2px;
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 5%;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-text { z-index: 2; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(245,166,35,0.4);
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    color: #fff;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  h1 em {
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 1rem; color: var(--muted); font-weight: 300;
+    max-width: 420px; line-height: 1.7;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-badges {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 28px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .badge {
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: var(--gold); font-size: 0.75rem; letter-spacing: 1px;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 2px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 40px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 14px 32px; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+    border-radius: 2px; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.3); }
+
+  .btn-secondary {
+    border: 1px solid rgba(245,166,35,0.4); color: var(--gold);
+    padding: 14px 32px; font-weight: 500;
+    font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+    border-radius: 2px; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(245,166,35,0.08); }
+
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 40px 0 40px 40px;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .hero-img {
+    border-radius: 4px; overflow: hidden;
+    aspect-ratio: 3/4; position: relative;
+  }
+
+  .hero-img:first-child {
+    grid-row: span 2; aspect-ratio: auto;
+  }
+
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .hero-img:hover img { transform: scale(1.05); }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 20px;
+    padding: 0 5%; margin: 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(245,166,35,0.15); }
+  .divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; color: #fff; line-height: 1.2;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+
+  .about-images {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+
+  .about-img {
+    border-radius: 3px; overflow: hidden;
+    aspect-ratio: 1; position: relative;
+  }
+
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .about-img:first-child {
+    grid-column: span 2; aspect-ratio: 16/9;
+  }
+
+  .about-text p {
+    color: var(--muted); line-height: 1.8; margin-top: 20px;
+    font-size: 0.95rem;
+  }
+
+  .stats-row {
+    display: flex; gap: 40px; margin-top: 40px;
+    padding-top: 40px; border-top: 1px solid rgba(245,166,35,0.15);
+  }
+
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--gold);
+  }
+
+  .stat-item .label {
+    font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+
+  /* MENU */
+  .menu-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0 32px;
+  }
+
+  .tab {
+    padding: 10px 22px; border-radius: 2px;
+    font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted); background: transparent;
+    transition: all 0.3s; font-family: 'Outfit', sans-serif;
+  }
+
+  .tab.active, .tab:hover {
+    background: var(--gold); color: var(--deep);
+    border-color: var(--gold); font-weight: 600;
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .menu-item {
+    background: var(--card); padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+    animation: fadeIn 0.4s ease both;
+  }
+
+  .menu-item:hover { background: #222; }
+
+  .item-name { font-size: 0.9rem; font-weight: 400; color: var(--text); }
+
+  .item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); font-weight: 700;
+    white-space: nowrap; margin-left: 16px;
+  }
+
+  .menu-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin: 32px 0 12px; font-style: italic;
+  }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 8px; margin-top: 40px;
+  }
+
+  .gallery-item {
+    overflow: hidden; border-radius: 3px;
+    position: relative; cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2; grid-row: span 2;
+  }
+
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.08); }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .gallery-item:hover .gallery-overlay { background: rgba(0,0,0,0.3); }
+
+  /* HOURS & LOCATION */
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; margin-top: 60px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid rgba(245,166,35,0.12);
+    border-radius: 4px; padding: 40px;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--gold);
+    margin-bottom: 24px; font-style: italic;
+  }
+
+  .hours-row {
+    display: flex; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--muted); }
+  .hours-row .time { color: var(--text); font-weight: 500; }
+
+  .location-detail {
+    display: flex; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+  }
+
+  .location-detail:last-child { border-bottom: none; }
+
+  .loc-icon { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+  .loc-text { color: var(--text); line-height: 1.6; }
+  .loc-text small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+
+  .call-btn {
+    display: block; text-align: center;
+    background: var(--gold); color: var(--deep);
+    padding: 14px; border-radius: 2px;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;
+    text-decoration: none; margin-top: 28px;
+    transition: background 0.3s;
+  }
+  .call-btn:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(245,166,35,0.1);
+    padding: 40px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--gold);
+  }
+
+  footer p { color: var(--muted); font-size: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* MENU CATEGORY SECTIONS */
+  .menu-category { display: none; }
+  .menu-category.active { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 100px; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .nav-links { display: none; }
+    h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">aaha<span> restaurant</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+  <a href="tel:09705383383" class="nav-cta">📞 Reserve Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">✦ Family Restaurant · Est. Palakonda</div>
+    <h1>A Feast <em>Worth Remembering</em></h1>
+    <p class="hero-sub">Authentic Indian, Chinese, Tandoori & Biryani — crafted with love for families, celebrations, and everyday moments.</p>
+    <div class="hero-badges">
+      <span class="badge">🍛 Indian</span>
+      <span class="badge">🥢 Chinese</span>
+      <span class="badge">🔥 Tandoori</span>
+      <span class="badge">🍚 Biryani</span>
+      <span class="badge">❄️ A/C Hall</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="tel:09705383383" class="btn-secondary">Call Us</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80" alt="Biryani">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80" alt="Kebab">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80" alt="Food">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Our Story</p>
+  <h2 class="section-title">More Than Just a Meal —<br>It's an Experience</h2>
+  <div class="about-grid">
+    <div class="about-images">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant interior">
+      </div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Dining">
+      </div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80" alt="Restaurant">
+      </div>
+    </div>
+    <div class="about-text">
+      <p>Aaha Family Restaurant is Palakonda's beloved dining destination, offering an extensive spread of Indian, Chinese, Tandoori, and Biryani cuisine in a warm, welcoming atmosphere.</p>
+      <p style="margin-top:16px;">From our legendary Mandi to our fiery Chicken Starters, every dish is prepared with the finest ingredients and authentic recipes that bring families together.</p>
+      <p style="margin-top:16px;">Located conveniently beside SVC Apsara Theatre on Palakonda–Rajam Road, we welcome you for lunch and dinner every day of the week.</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="num">100+</div>
+          <div class="label">Menu Items</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">2x</div>
+          <div class="label">Daily Service</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">A/C</div>
+          <div class="label">Comfort Dining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="background: #0D0D0D;">
+  <p class="section-label">Our Menu</p>
+  <h2 class="section-title">Crafted to Satisfy Every Craving</h2>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="showMenu('starters')">Starters</button>
+    <button class="tab" onclick="showMenu('biryani')">Biryani</button>
+    <button class="tab" onclick="showMenu('tandoori')">Tandoori</button>
+    <button class="tab" onclick="showMenu('mandi')">Mandi</button>
+    <button class="tab" onclick="showMenu('roti')">Roti Basket</button>
+    <button class="tab" onclick="showMenu('soups')">Soups</button>
+  </div>
+
+  <!-- STARTERS -->
+  <div class="menu-category active" id="starters">
+    <p class="menu-section-title">Veg Starters</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Veg Manchurian</span><span class="item-price">₹190</span></div>
+      <div class="menu-item"><span class="item-name">Crispy Corn</span><span class="item-price">₹200</span></div>
+      <div class="menu-item"><span class="item-name">Baby Corn Salt & Pepper</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Baby Corn Stick</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Baby Corn Manchurian</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Mushroom Manchurian</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Panner Majestick</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Schezwan Mushroom</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">65's (Panner, Mushroom, Baby Corn)</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Chilli (Panner, Mushroom, Baby Corn)</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Apollo Panner</span><span class="item-price">₹230</span></div>
+      <div class="menu-item"><span class="item-name">Dragon Panner</span><span class="item-price">₹230</span></div>
+      <div class="menu-item"><span class="item-name">Thread Panner</span><span class="item-price">₹230</span></div>
+    </div>
+    <p class="menu-section-title">Non-Veg Starters</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Chicken Lollipop (5pcs)</span><span class="item-price">₹240</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Drumstic</span><span class="item-price">₹240</span></div>
+      <div class="menu-item"><span class="item-name">Chilli Chicken</span><span class="item-price">₹240</span></div>
+      <div class="menu-item"><span class="item-name">Chicken 65</span><span class="item-price">₹240</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Roast</span><span class="item-price">₹250</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Majestic</span><span class="item-price">₹250</span></div>
+      <div class="menu-item"><span class="item-name">Dragon Chicken</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Schezwan Chicken</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Salt & Pepper</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Garlic Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Pepper Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Lemon Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Cashew Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Crispy Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Thread Chicken</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Bang Bang Chicken</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Wine Chicken</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Mangolian Chicken</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Prawns 65</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chilli Fish</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Fish 65</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Apollo Fish</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Ginger Fish</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Red Chilli Fish</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Crispy Fish</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Garlic Prawns</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Chilli Prawns</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Prawn Manchurian</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Golden Fried Prawn</span><span class="item-price">₹300</span></div>
+      <div class="menu-item"><span class="item-name">Titanic Fish</span><span class="item-price">₹310</span></div>
+      <div class="menu-item"><span class="item-name">Tandoori Fish</span><span class="item-price">₹400</span></div>
+    </div>
+  </div>
+
+  <!-- BIRYANI -->
+  <div class="menu-category" id="biryani">
+    <p class="menu-section-title">Veg Biryani</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Veg Biryani</span><span class="item-price">₹170</span></div>
+      <div class="menu-item"><span class="item-name">Panner Biryani</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Mushroom Biryani</span><span class="item-price">₹220</span></div>
+    </div>
+    <p class="menu-section-title">Non-Veg Biryani</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Egg Biryani</span><span class="item-price">₹180</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Dum Biryani</span><span class="item-price">₹200</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Fry Biryani</span><span class="item-price">₹210</span></div>
+      <div class="menu-item"><span class="item-name">Bucket Biryani</span><span class="item-price">₹240</span></div>
+      <div class="menu-item"><span class="item-name">Mughalai Biryani</span><span class="item-price">₹250</span></div>
+      <div class="menu-item"><span class="item-name">Lollipop Biryani</span><span class="item-price">₹250</span></div>
+      <div class="menu-item"><span class="item-name">Spl Chicken Biryani</span><span class="item-price">₹250</span></div>
+      <div class="menu-item"><span class="item-name">Kalmi Biryani</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Kheema Biryani</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Rambo Biryani</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Fish Biryani</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Kheema Biryani</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Aha Spl Biryani</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Tikka Biryani</span><span class="item-price">₹280</span></div>
+      <div class="menu-item"><span class="item-name">Prawn Biryani</span><span class="item-price">₹300</span></div>
+      <div class="menu-item"><span class="item-name">Mixed Biryani</span><span class="item-price">₹300</span></div>
+      <div class="menu-item"><span class="item-name">Pot Biryani</span><span class="item-price">₹300</span></div>
+      <div class="menu-item"><span class="item-name">Mutton Fry Biryani</span><span class="item-price">₹320</span></div>
+      <div class="menu-item"><span class="item-name">Family Pack Biryani</span><span class="item-price">₹600</span></div>
+    </div>
+  </div>
+
+  <!-- TANDOORI -->
+  <div class="menu-category" id="tandoori">
+    <p class="menu-section-title">Veg Tandoori</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Harbar Kebab</span><span class="item-price">₹220</span></div>
+      <div class="menu-item"><span class="item-name">Panner Tikka</span><span class="item-price">₹250</span></div>
+    </div>
+    <p class="menu-section-title">Non-Veg Tandoori</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Tandoori Chicken Half</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Tandoori Chicken Full</span><span class="item-price">₹460</span></div>
+      <div class="menu-item"><span class="item-name">Kalmi Kebab</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Malai Kebab</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Harayali Kebab</span><span class="item-price">₹260</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Garlic Kebab</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Sheer Kebab</span><span class="item-price">₹270</span></div>
+      <div class="menu-item"><span class="item-name">Thangadi Kebab</span><span class="item-price">₹280</span></div>
+    </div>
+  </div>
+
+  <!-- MANDI -->
+  <div class="menu-category" id="mandi">
+    <p class="menu-section-title">Mandi — The Grand Feast</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Half Mandi</span><span class="item-price">₹600</span></div>
+      <div class="menu-item"><span class="item-name">Full Mandi</span><span class="item-price">₹900</span></div>
+      <div class="menu-item"><span class="item-name">Lollipop Mandi</span><span class="item-price">₹900</span></div>
+      <div class="menu-item"><span class="item-name">Kalmi Mandi</span><span class="item-price">₹900</span></div>
+      <div class="menu-item"><span class="item-name">Tandoori Full Mandi</span><span class="item-price">₹900</span></div>
+      <div class="menu-item"><span class="item-name">Special Mandi</span><span class="item-price">₹1,300</span></div>
+      <div class="menu-item" style="background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.2);">
+        <span class="item-name">⭐ Bahubali Mandi</span><span class="item-price">₹2,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROTI -->
+  <div class="menu-category" id="roti">
+    <p class="menu-section-title">Roti Basket</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Plain Naan</span><span class="item-price">₹40</span></div>
+      <div class="menu-item"><span class="item-name">Roti</span><span class="item-price">₹40</span></div>
+      <div class="menu-item"><span class="item-name">Butter Naan</span><span class="item-price">₹50</span></div>
+      <div class="menu-item"><span class="item-name">Butter Roti</span><span class="item-price">₹50</span></div>
+      <div class="menu-item"><span class="item-name">Garlic Naan</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Aloo Paratha</span><span class="item-price">₹90</span></div>
+      <div class="menu-item"><span class="item-name">Masala Kulcha</span><span class="item-price">₹100</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Kheema Naan</span><span class="item-price">₹120</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Kheema Parota</span><span class="item-price">₹140</span></div>
+    </div>
+  </div>
+
+  <!-- SOUPS -->
+  <div class="menu-category" id="soups">
+    <p class="menu-section-title">Veg Soups</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Veg Soup</span><span class="item-price">₹60 / ₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Hot & Sour</span><span class="item-price">₹60 / ₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Lemon</span><span class="item-price">₹60 / ₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Clear</span><span class="item-price">₹60 / ₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Manchow</span><span class="item-price">₹60 / ₹80</span></div>
+      <div class="menu-item"><span class="item-name">Veg Sweetcorn</span><span class="item-price">₹60 / ₹80</span></div>
+    </div>
+    <p class="menu-section-title">Non-Veg Soups</p>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="item-name">Non Veg Soup</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Hot & Sour</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Lemon Coriander</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Bond Garlic</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Clear</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Sweet Corn</span><span class="item-price">₹70 / ₹90</span></div>
+      <div class="menu-item"><span class="item-name">Chicken Manchow</span><span class="item-price">₹70 / ₹90</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="section-label">Ambiance & Food</p>
+  <h2 class="section-title">A Feast for the Eyes Too</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Interior">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&q=80" alt="Biryani">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80" alt="Kebab">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80" alt="Food">
+      <div class="gallery-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=80" alt="Curry">
+      <div class="gallery-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" style="background: #0D0D0D;">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title">Come Dine With Us</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Opening Hours</h3>
+      <div class="hours-row"><span class="day">Monday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Tuesday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Wednesday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Thursday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Friday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time">12:00 – 3:30 PM · 6:00 – 10:00 PM</span></div>
+    </div>
+    <div class="info-card">
+      <h3>Location & Contact</h3>
+      <div class="location-detail">
+        <span class="loc-icon">📍</span>
+        <span class="loc-text">
+          Palakonda - Rajam Road, beside SVC Apsara Theatre, Saradhi
+          <small>Andhra Pradesh 532127</small>
+        </span>
+      </div>
+      <div class="location-detail">
+        <span class="loc-icon">📞</span>
+        <span class="loc-text">
+          09705383383
+          <small>Reservations & Enquiries</small>
+        </span>
+      </div>
+      <div class="location-detail">
+        <span class="loc-icon">🕐</span>
+        <span class="loc-text">
+          Open 7 Days a Week
+          <small>Lunch & Dinner Service</small>
+        </span>
+      </div>
+      <div class="location-detail">
+        <span class="loc-icon">❄️</span>
+        <span class="loc-text">
+          Air Conditioned Dining Hall
+          <small>Family & Group Seating Available</small>
+        </span>
+      </div>
+      <a href="tel:09705383383" class="call-btn">📞 Call to Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">aaha restaurant</div>
+  <p>Palakonda – Rajam Road, Saradhi, AP 532127</p>
+  <p style="color: var(--muted); font-size: 0.75rem;">Indian · Chinese · Tandoori · Biryani</p>
+</footer>
+
+<script>
+  function showMenu(cat) {
+    document.querySelectorAll('.menu-category').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(cat).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
